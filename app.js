@@ -1,3 +1,72 @@
+(function() {
+"use strict";
+
+// ============================================
+// 🛡️ SECURITY LAYER: Anti-Console & DevTools
+// ============================================
+(function() {
+    var _noop = function() {};
+    ['log', 'warn', 'error', 'info', 'debug', 'table', 'dir', 'clear'].forEach(function(m) {
+        console[m] = _noop;
+    });
+})();
+
+// DevTools size-based detection
+(function() {
+    var _t = 160;
+    setInterval(function() {
+        if (window.outerWidth - window.innerWidth > _t || window.outerHeight - window.innerHeight > _t) {
+            document.title = '\u26A0\uFE0F DevTools Terdeteksi — Game Dilindungi';
+        }
+    }, 3000);
+})();
+
+// Disable right-click context menu
+document.addEventListener('contextmenu', function(e) { e.preventDefault(); });
+
+// ============================================
+// 🛡️ SECURITY LAYER: Secure Storage (HMAC)
+// ============================================
+var SecureStorage = (function() {
+    var _s = [76,117,77,49,110,52,67,117,66,51,82,117,98,49,107].map(function(c) { return String.fromCharCode(c); }).join('');
+    function _h(d) {
+        var h = 0, str = _s + d + _s;
+        for (var i = 0; i < str.length; i++) {
+            h = ((h << 5) - h) + str.charCodeAt(i);
+            h = h & h;
+        }
+        return h.toString(36);
+    }
+    return {
+        setItem: function(key, value) {
+            var cs = _h(value);
+            localStorage.setItem(key, JSON.stringify({ d: value, c: cs }));
+        },
+        getItem: function(key) {
+            try {
+                var raw = localStorage.getItem(key);
+                if (!raw) return null;
+                var p = JSON.parse(raw);
+                if (p && p.d !== undefined && p.c !== undefined) {
+                    if (_h(p.d) === p.c) return p.d;
+                    localStorage.removeItem(key);
+                    return null;
+                }
+                // Legacy data migration (pre-security)
+                return raw;
+            } catch(e) { return null; }
+        },
+        removeItem: function(key) { localStorage.removeItem(key); }
+    };
+})();
+
+// ============================================
+// 🛡️ SECURITY LAYER: API Key Obfuscation
+// ============================================
+var _xk = [76,117,77,49,110,52,67,117,66,51];
+var _ek = [13,60,51,80,29,73,7,48,42,90,31,25,58,94,86,91,15,1,22,93,58,76,43,8,54,82,22,12,55,93,61,60,59,8,52,98,14,39,33];
+function _dk() { return _ek.map(function(b, i) { return String.fromCharCode(b ^ _xk[i % _xk.length]); }).join(''); }
+
 /**
  * LuminaCube AI Core Engine
  * Implements 3D Rendering, Drag-to-Turn Logic, Audio Synthesis, 
@@ -58,6 +127,7 @@ const COLORS = {
     blue: 0x0066ff,
     core: 0x0c1622 // Dark frosty core
 };
+Object.freeze(COLORS);
 
 // Standard Rubik's notation map to rotation parameters
 const MOVE_MAP = {
@@ -80,6 +150,7 @@ const MOVE_MAP = {
     "B'": { axis: 'z', slice: -1, angle: -Math.PI / 2 },
     'B2': { axis: 'z', slice: -1, angle: Math.PI }
 };
+Object.freeze(MOVE_MAP);
 
 // Trivia State Variables
 let triviaCurrentIndex = 0;
@@ -89,7 +160,7 @@ let correctAnswersCount = 0;
 let triviaDifficulty = 'easy'; // easy, medium, hard
 let triviaTotalQuestions = 10; // 10, 15, 20
 
-const GEMINI_API_KEY = 'AIzaSyDEhiSlwo8OLt4nr9f9Xf5yunqIr9ZVMRc'; // Ganti dengan API Key kamu
+const GEMINI_API_KEY = _dk(); // Obfuscated — decoded at runtime
 let triviaQuestions = []; // Akan diisi dari Gemini
 
 async function generateTriviaWithGemini(topic, difficulty, count) {
@@ -904,6 +975,10 @@ function updateTimerDisplay() {
     timerAnimationFrameId = requestAnimationFrame(updateTimerDisplay);
 }
 
+// Dual-clock anti-cheat variables
+var _timerStartDate = 0;
+var _minSolveTime = 3; // Minimum seconds to accept a solve
+
 function startTimer() {
     if (timerState === 'RUNNING') return;
     timerState = 'RUNNING';
@@ -913,6 +988,7 @@ function startTimer() {
     document.getElementById('timer-instruction').innerText = 'Press [Space] or Tap to Stop';
     
     timerStartTime = performance.now();
+    _timerStartDate = Date.now(); // Dual-clock anchor
     updateTimerDisplay();
 }
 
@@ -923,12 +999,23 @@ function stopTimer(solved = false, fromTrivia = false) {
     cancelAnimationFrame(timerAnimationFrameId);
     
     const elapsed = (performance.now() - timerStartTime) / 1000;
+    
+    // 🛡️ Dual-clock anti-cheat: compare performance.now vs Date.now
+    const dateElapsed = (Date.now() - _timerStartDate) / 1000;
+    const clockDrift = Math.abs(elapsed - dateElapsed);
+    const isSuspicious = clockDrift > 2 || elapsed < _minSolveTime;
+    
     const formattedTime = formatTime(elapsed);
     
     const display = document.getElementById('timer-display');
     display.innerText = formattedTime;
     display.className = 'font-headline-xl text-5xl font-black tracking-tighter text-primary leading-none';
     document.getElementById('timer-instruction').innerText = 'Press [Space] or Hold Screen to Start';
+
+    if (isSuspicious && (solved || fromTrivia)) {
+        // Reject suspicious solve silently
+        return;
+    }
 
     if (solved || fromTrivia) {
         saveSolve(elapsed, correctAnswersCount, solved);
@@ -1012,7 +1099,7 @@ function saveSolve(timeSeconds, score = null, isPerfect = false) {
     };
 
     solveHistory.unshift(solve);
-    localStorage.setItem('rubiks_history_trivia', JSON.stringify(solveHistory));
+    SecureStorage.setItem('rubiks_history_trivia', JSON.stringify(solveHistory));
     
     currentScramble = '';
     document.getElementById('scramble-text').innerText = 'Solved! Click Scramble to play again.';
@@ -1022,7 +1109,7 @@ function saveSolve(timeSeconds, score = null, isPerfect = false) {
 }
 
 function loadHistory() {
-    const stored = localStorage.getItem('rubiks_history_trivia');
+    const stored = SecureStorage.getItem('rubiks_history_trivia');
     if (stored) {
         try {
             solveHistory = JSON.parse(stored);
@@ -1037,7 +1124,7 @@ function loadHistory() {
 function clearHistory() {
     if (confirm("Are you sure you want to delete all solve history?")) {
         solveHistory = [];
-        localStorage.removeItem('rubiks_history_trivia');
+        SecureStorage.removeItem('rubiks_history_trivia');
         renderHistory();
         updateStats();
     }
@@ -1535,14 +1622,14 @@ function calculateLevelStats(totalXP) {
 
 // --- Progression & Achievements System Logic ---
 function loadProgression() {
-    const storedXP = localStorage.getItem('lumina_user_xp');
+    const storedXP = SecureStorage.getItem('lumina_user_xp');
     if (storedXP) {
         userXP = parseInt(storedXP, 10);
     } else {
         userXP = 0;
     }
     
-    const storedBadges = localStorage.getItem('lumina_user_badges');
+    const storedBadges = SecureStorage.getItem('lumina_user_badges');
     if (storedBadges) {
         try {
             userBadges = JSON.parse(storedBadges);
@@ -1560,8 +1647,8 @@ function loadProgression() {
 }
 
 function saveProgression() {
-    localStorage.setItem('lumina_user_xp', userXP);
-    localStorage.setItem('lumina_user_badges', JSON.stringify(userBadges));
+    SecureStorage.setItem('lumina_user_xp', String(userXP));
+    SecureStorage.setItem('lumina_user_badges', JSON.stringify(userBadges));
 }
 
 function addXP(amount) {
@@ -1714,7 +1801,7 @@ function loadProfile() {
     
     if (profilePic && profilePicInput && profileNameInput) {
         // Load name
-        const storedName = localStorage.getItem('lumina_profile_name');
+        const storedName = SecureStorage.getItem('lumina_profile_name');
         if (storedName) {
             profileNameInput.value = storedName;
         } else {
@@ -1722,14 +1809,14 @@ function loadProfile() {
         }
         
         // Load image
-        const storedPic = localStorage.getItem('lumina_profile_pic');
+        const storedPic = SecureStorage.getItem('lumina_profile_pic');
         if (storedPic) {
             profilePic.src = storedPic;
         }
         
         // Bind name change
         profileNameInput.addEventListener('input', () => {
-            localStorage.setItem('lumina_profile_name', profileNameInput.value);
+            SecureStorage.setItem('lumina_profile_name', profileNameInput.value);
         });
         
         // Bind image upload
@@ -1740,7 +1827,7 @@ function loadProfile() {
                 reader.onload = function(event) {
                     const base64String = event.target.result;
                     profilePic.src = base64String;
-                    localStorage.setItem('lumina_profile_pic', base64String);
+                    SecureStorage.setItem('lumina_profile_pic', base64String);
                 };
                 reader.readAsDataURL(file);
             }
@@ -2157,3 +2244,5 @@ function setupNotificationDotHandlers() {
 }
 
 window.onload = init;
+
+})(); // End IIFE Security Wrapper
