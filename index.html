@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+    <title>Luminacube</title>
+    <!-- Tailwind CSS with custom settings -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&amp;family=Cinzel+Decorative:wght@700;900&amp;family=Inter:wght@400;500;600;700;800;900&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="styles.css?v=15">
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-surface": "#0d1c2e",
+                      "on-secondary": "#ffffff",
+                      "outline": "#707785",
+                      "surface": "#f8f9ff",
+                      "on-error-container": "#93000a",
+                      "secondary-fixed-dim": "#b6cad2",
+                      "outline-variant": "#c0c7d5",
+                      "tertiary": "#5a5c5c",
+                      "on-primary-fixed": "#001c39",
+                      "on-tertiary-fixed-variant": "#454747",
+                      "error-container": "#ffdad6",
+                      "background": "#f8f9ff",
+                      "inverse-on-surface": "#eaf1ff",
+                      "primary-fixed-dim": "#a3c9ff",
+                      "surface-tint": "#0060ab",
+                      "on-secondary-fixed-variant": "#374951",
+                      "on-tertiary-container": "#fcfcfc",
+                      "surface-container-low": "#eff4ff",
+                      "primary-container": "#0076d1",
+                      "primary-fixed": "#d3e3ff",
+                      "tertiary-fixed-dim": "#c6c6c7",
+                      "surface-container-highest": "#d5e3fc",
+                      "on-primary": "#ffffff",
+                      "surface-container-lowest": "#ffffff",
+                      "tertiary-container": "#737575",
+                      "inverse-primary": "#a3c9ff",
+                      "secondary-fixed": "#d2e6ef",
+                      "on-secondary-container": "#55676f",
+                      "on-tertiary": "#ffffff",
+                      "on-surface-variant": "#404753",
+                      "secondary-container": "#d2e6ef",
+                      "inverse-surface": "#233144",
+                      "surface-container-high": "#dce9ff",
+                      "primary": "#005da7",
+                      "on-secondary-fixed": "#0b1e24",
+                      "tertiary-fixed": "#e2e2e2",
+                      "on-primary-container": "#fdfcff",
+                      "surface-dim": "#ccdbf3",
+                      "surface-container": "#e6eeff",
+                      "on-tertiary-fixed": "#1a1c1c",
+                      "secondary": "#4f6169",
+                      "surface-bright": "#f8f9ff",
+                      "surface-variant": "#d5e3fc",
+                      "on-primary-fixed-variant": "#004883",
+                      "on-background": "#0d1c2e",
+                      "error": "#ba1a1a",
+                      "on-error": "#ffffff"
+              }
+            }
+          }
+        }
+    </script>
+</head>
+<body class="font-body-md text-on-surface selection:bg-primary/20 relative" id="app-body">
+
+    <!-- Cyber-Neon Landing Page Overlay with Glassmorphism Box -->
+    <div id="landing-page" class="fixed inset-0 z-[1000] flex flex-col items-center justify-center bg-slate-950/80 backdrop-blur-2xl transition-all duration-1000 ease-in-out">
+        
+        <!-- Standalone Initial Rainbow Button (Only visible at startup) -->
+        <button id="initial-merge-btn" onclick="performMerge()" class="rainbow-glow-btn py-4 px-8 font-bold rounded-xl transition-all active:scale-[0.96] cursor-pointer text-xs tracking-widest uppercase flex items-center justify-center gap-1.5 overflow-hidden relative">
+            <span class="relative z-10 rainbow-text">MERGE CUBE</span>
+            <span class="notification-dot landing-start-dot" style="top: 4px; right: 4px;"></span>
+        </button>
+
+        <!-- Landing Grid Container (hidden initially) -->
+        <div class="landing-grid-container relative w-[360px] h-[480px] opacity-0 pointer-events-none transition-all duration-500">
+            <div class="landing-grid relative w-full h-full transition-all duration-500 ease-out">
+                
+                <!-- Helper Macro: Slices 1 to 9 all contain clones of the same card content, shifted in CSS -->
+                <!-- Slice 1 -->
+                <div class="grid-slice slice-1 glass-slice offscreen">
+                    <div class="unified-card p-6 text-center flex flex-col justify-between select-none">
+                        <div>
+                            <h1 class="text-3xl font-black tracking-widest text-primary timer-glow-pulse mb-1">LUMINACUBE</h1>
+                            <p class="text-[9px] font-black text-primary/70 tracking-widest uppercase mb-4">VIBE CODING SPECIAL EDITION</p>
+                            <div class="bg-white/20 border border-white/35 backdrop-blur-md rounded-2xl p-4 text-left space-y-2">
+                                <h4 class="text-[10px] font-black text-primary uppercase tracking-wider flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-xs">sports_esports</span>
+                                    Cara Bermain
+                                </h4>
+                                <ul class="text-[8.5px] text-on-surface-variant font-semibold list-disc list-inside space-y-1 leading-relaxed">
+                                    <li><strong>Putar Kamera</strong>: Klik & seret area kosong.</li>
+                                    <li><strong>Putar Sisi</strong>: Klik & seret pada kubus.</li>
+                                    <li><strong>Pilih Kategori</strong>: Tentukan topik kuis (Web Dev, Sains, Kustom).</li>
+                                    <li><strong>Auto-Assemble</strong>: Jawab kuis untuk menyusun otomatis.</li>
+                                    <li><strong>Progres Level</strong>: Dapatkan XP untuk membuka lencana!</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="flex justify-center mt-4">
+                            <button onclick="enterGame()" class="rainbow-glow-btn w-full py-3.5 px-2 font-bold rounded-xl transition-all active:scale-[0.96] cursor-pointer text-[10px] tracking-widest uppercase flex items-center justify-center gap-1.5 overflow-hidden relative">
+                                <span class="relative z-10 rainbow-text">solve problem</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slice 2 -->
+                <div class="grid-slice slice-2 glass-slice offscreen">
+                    <div class="unified-card p-6 text-center flex flex-col justify-between select-none">
+                        <div>
+                            <h1 class="text-3xl font-black tracking-widest text-primary timer-glow-pulse mb-1">LUMINACUBE</h1>
+                            <p class="text-[9px] font-black text-primary/70 tracking-widest uppercase mb-4">VIBE CODING SPECIAL EDITION</p>
+                            <div class="bg-white/20 border border-white/35 backdrop-blur-md rounded-2xl p-4 text-left space-y-2">
+                                <h4 class="text-[10px] font-black text-primary uppercase tracking-wider flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-xs">sports_esports</span>
+                                    Cara Bermain
+                                </h4>
+                                <ul class="text-[8.5px] text-on-surface-variant font-semibold list-disc list-inside space-y-1 leading-relaxed">
+                                    <li><strong>Putar Kamera</strong>: Klik & seret area kosong.</li>
+                                    <li><strong>Putar Sisi</strong>: Klik & seret pada kubus.</li>
+                                    <li><strong>Pilih Kategori</strong>: Tentukan topik kuis (Web Dev, Sains, Kustom).</li>
+                                    <li><strong>Auto-Assemble</strong>: Jawab kuis untuk menyusun otomatis.</li>
+                                    <li><strong>Progres Level</strong>: Dapatkan XP untuk membuka lencana!</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="flex justify-center mt-4">
+                            <button onclick="enterGame()" class="rainbow-glow-btn w-full py-3.5 px-2 font-bold rounded-xl transition-all active:scale-[0.96] cursor-pointer text-[10px] tracking-widest uppercase flex items-center justify-center gap-1.5 overflow-hidden relative">
+                                <span class="relative z-10 rainbow-text">solve problem</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slice 3 -->
+                <div class="grid-slice slice-3 glass-slice offscreen">
+                    <div class="unified-card p-6 text-center flex flex-col justify-between select-none">
+                        <div>
+                            <h1 class="text-3xl font-black tracking-widest text-primary timer-glow-pulse mb-1">LUMINACUBE</h1>
+                            <p class="text-[9px] font-black text-primary/70 tracking-widest uppercase mb-4">VIBE CODING SPECIAL EDITION</p>
+                            <div class="bg-white/20 border border-white/35 backdrop-blur-md rounded-2xl p-4 text-left space-y-2">
+                                <h4 class="text-[10px] font-black text-primary uppercase tracking-wider flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-xs">sports_esports</span>
+                                    Cara Bermain
+                                </h4>
+                                <ul class="text-[8.5px] text-on-surface-variant font-semibold list-disc list-inside space-y-1 leading-relaxed">
+                                    <li><strong>Putar Kamera</strong>: Klik & seret area kosong.</li>
+                                    <li><strong>Putar Sisi</strong>: Klik & seret pada kubus.</li>
+                                    <li><strong>Pilih Kategori</strong>: Tentukan topik kuis (Web Dev, Sains, Kustom).</li>
+                                    <li><strong>Auto-Assemble</strong>: Jawab kuis untuk menyusun otomatis.</li>
+                                    <li><strong>Progres Level</strong>: Dapatkan XP untuk membuka lencana!</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="flex justify-center mt-4">
+                            <button onclick="enterGame()" class="rainbow-glow-btn w-full py-3.5 px-2 font-bold rounded-xl transition-all active:scale-[0.96] cursor-pointer text-[10px] tracking-widest uppercase flex items-center justify-center gap-1.5 overflow-hidden relative">
+                                <span class="relative z-10 rainbow-text">solve problem</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slice 4 -->
+                <div class="grid-slice slice-4 glass-slice offscreen">
+                    <div class="unified-card p-6 text-center flex flex-col justify-between select-none">
+                        <div>
+                            <h1 class="text-3xl font-black tracking-widest text-primary timer-glow-pulse mb-1">LUMINACUBE</h1>
+                            <p class="text-[9px] font-black text-primary/70 tracking-widest uppercase mb-4">VIBE CODING SPECIAL EDITION</p>
+                            <div class="bg-white/20 border border-white/35 backdrop-blur-md rounded-2xl p-4 text-left space-y-2">
+                                <h4 class="text-[10px] font-black text-primary uppercase tracking-wider flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-xs">sports_esports</span>
+                                    Cara Bermain
+                                </h4>
+                                <ul class="text-[8.5px] text-on-surface-variant font-semibold list-disc list-inside space-y-1 leading-relaxed">
+                                    <li><strong>Putar Kamera</strong>: Klik & seret area kosong.</li>
+                                    <li><strong>Putar Sisi</strong>: Klik & seret pada kubus.</li>
+                                    <li><strong>Pilih Kategori</strong>: Tentukan topik kuis (Web Dev, Sains, Kustom).</li>
+                                    <li><strong>Auto-Assemble</strong>: Jawab kuis untuk menyusun otomatis.</li>
+                                    <li><strong>Progres Level</strong>: Dapatkan XP untuk membuka lencana!</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="flex justify-center mt-4">
+                            <button onclick="enterGame()" class="rainbow-glow-btn w-full py-3.5 px-2 font-bold rounded-xl transition-all active:scale-[0.96] cursor-pointer text-[10px] tracking-widest uppercase flex items-center justify-center gap-1.5 overflow-hidden relative">
+                                <span class="relative z-10 rainbow-text">solve problem</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slice 5 -->
+                <div class="grid-slice slice-5 glass-slice offscreen">
+                    <div class="unified-card p-6 text-center flex flex-col justify-between select-none">
+                        <div>
+                            <h1 class="text-3xl font-black tracking-widest text-primary timer-glow-pulse mb-1">LUMINACUBE</h1>
+                            <p class="text-[9px] font-black text-primary/70 tracking-widest uppercase mb-4">VIBE CODING SPECIAL EDITION</p>
+                            <div class="bg-white/20 border border-white/35 backdrop-blur-md rounded-2xl p-4 text-left space-y-2">
+                                <h4 class="text-[10px] font-black text-primary uppercase tracking-wider flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-xs">sports_esports</span>
+                                    Cara Bermain
+                                </h4>
+                                <ul class="text-[8.5px] text-on-surface-variant font-semibold list-disc list-inside space-y-1 leading-relaxed">
+                                    <li><strong>Putar Kamera</strong>: Klik & seret area kosong.</li>
+                                    <li><strong>Putar Sisi</strong>: Klik & seret pada kubus.</li>
+                                    <li><strong>Pilih Kategori</strong>: Tentukan topik kuis (Web Dev, Sains, Kustom).</li>
+                                    <li><strong>Auto-Assemble</strong>: Jawab kuis untuk menyusun otomatis.</li>
+                                    <li><strong>Progres Level</strong>: Dapatkan XP untuk membuka lencana!</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="flex justify-center mt-4">
+                            <button onclick="enterGame()" class="rainbow-glow-btn w-full py-3.5 px-2 font-bold rounded-xl transition-all active:scale-[0.96] cursor-pointer text-[10px] tracking-widest uppercase flex items-center justify-center gap-1.5 overflow-hidden relative">
+                                <span class="relative z-10 rainbow-text">solve problem</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slice 6 -->
+                <div class="grid-slice slice-6 glass-slice offscreen">
+                    <div class="unified-card p-6 text-center flex flex-col justify-between select-none">
+                        <div>
+                            <h1 class="text-3xl font-black tracking-widest text-primary timer-glow-pulse mb-1">LUMINACUBE</h1>
+                            <p class="text-[9px] font-black text-primary/70 tracking-widest uppercase mb-4">VIBE CODING SPECIAL EDITION</p>
+                            <div class="bg-white/20 border border-white/35 backdrop-blur-md rounded-2xl p-4 text-left space-y-2">
+                                <h4 class="text-[10px] font-black text-primary uppercase tracking-wider flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-xs">sports_esports</span>
+                                    Cara Bermain
+                                </h4>
+                                <ul class="text-[8.5px] text-on-surface-variant font-semibold list-disc list-inside space-y-1 leading-relaxed">
+                                    <li><strong>Putar Kamera</strong>: Klik & seret area kosong.</li>
+                                    <li><strong>Putar Sisi</strong>: Klik & seret pada kubus.</li>
+                                    <li><strong>Pilih Kategori</strong>: Tentukan topik kuis (Web Dev, Sains, Kustom).</li>
+                                    <li><strong>Auto-Assemble</strong>: Jawab kuis untuk menyusun otomatis.</li>
+                                    <li><strong>Progres Level</strong>: Dapatkan XP untuk membuka lencana!</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="flex justify-center mt-4">
+                            <button onclick="enterGame()" class="rainbow-glow-btn w-full py-3.5 px-2 font-bold rounded-xl transition-all active:scale-[0.96] cursor-pointer text-[10px] tracking-widest uppercase flex items-center justify-center gap-1.5 overflow-hidden relative">
+                                <span class="relative z-10 rainbow-text">solve problem</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slice 7 -->
+                <div class="grid-slice slice-7 glass-slice offscreen">
+                    <div class="unified-card p-6 text-center flex flex-col justify-between select-none">
+                        <div>
+                            <h1 class="text-3xl font-black tracking-widest text-primary timer-glow-pulse mb-1">LUMINACUBE</h1>
+                            <p class="text-[9px] font-black text-primary/70 tracking-widest uppercase mb-4">VIBE CODING SPECIAL EDITION</p>
+                            <div class="bg-white/20 border border-white/35 backdrop-blur-md rounded-2xl p-4 text-left space-y-2">
+                                <h4 class="text-[10px] font-black text-primary uppercase tracking-wider flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-xs">sports_esports</span>
+                                    Cara Bermain
+                                </h4>
+                                <ul class="text-[8.5px] text-on-surface-variant font-semibold list-disc list-inside space-y-1 leading-relaxed">
+                                    <li><strong>Putar Kamera</strong>: Klik & seret area kosong.</li>
+                                    <li><strong>Putar Sisi</strong>: Klik & seret pada kubus.</li>
+                                    <li><strong>Pilih Kategori</strong>: Tentukan topik kuis (Web Dev, Sains, Kustom).</li>
+                                    <li><strong>Auto-Assemble</strong>: Jawab kuis untuk menyusun otomatis.</li>
+                                    <li><strong>Progres Level</strong>: Dapatkan XP untuk membuka lencana!</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="flex justify-center mt-4">
+                            <button onclick="enterGame()" class="rainbow-glow-btn w-full py-3.5 px-2 font-bold rounded-xl transition-all active:scale-[0.96] cursor-pointer text-[10px] tracking-widest uppercase flex items-center justify-center gap-1.5 overflow-hidden relative">
+                                <span class="relative z-10 rainbow-text">solve problem</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slice 8 -->
+                <div class="grid-slice slice-8 glass-slice offscreen">
+                    <div class="unified-card p-6 text-center flex flex-col justify-between select-none">
+                        <div>
+                            <h1 class="text-3xl font-black tracking-widest text-primary timer-glow-pulse mb-1">LUMINACUBE</h1>
+                            <p class="text-[9px] font-black text-primary/70 tracking-widest uppercase mb-4">VIBE CODING SPECIAL EDITION</p>
+                            <div class="bg-white/20 border border-white/35 backdrop-blur-md rounded-2xl p-4 text-left space-y-2">
+                                <h4 class="text-[10px] font-black text-primary uppercase tracking-wider flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-xs">sports_esports</span>
+                                    Cara Bermain
+                                </h4>
+                                <ul class="text-[8.5px] text-on-surface-variant font-semibold list-disc list-inside space-y-1 leading-relaxed">
+                                    <li><strong>Putar Kamera</strong>: Klik & seret area kosong.</li>
+                                    <li><strong>Putar Sisi</strong>: Klik & seret pada kubus.</li>
+                                    <li><strong>Pilih Kategori</strong>: Tentukan topik kuis (Web Dev, Sains, Kustom).</li>
+                                    <li><strong>Auto-Assemble</strong>: Jawab kuis untuk menyusun otomatis.</li>
+                                    <li><strong>Progres Level</strong>: Dapatkan XP untuk membuka lencana!</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="flex justify-center mt-4">
+                            <button onclick="enterGame()" class="rainbow-glow-btn w-full py-3.5 px-2 font-bold rounded-xl transition-all active:scale-[0.96] cursor-pointer text-[10px] tracking-widest uppercase flex items-center justify-center gap-1.5 overflow-hidden relative">
+                                <span class="relative z-10 rainbow-text">solve problem</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slice 9 -->
+                <div class="grid-slice slice-9 glass-slice offscreen">
+                    <div class="unified-card p-6 text-center flex flex-col justify-between select-none">
+                        <div>
+                            <h1 class="text-3xl font-black tracking-widest text-primary timer-glow-pulse mb-1">LUMINACUBE</h1>
+                            <p class="text-[9px] font-black text-primary/70 tracking-widest uppercase mb-4">VIBE CODING SPECIAL EDITION</p>
+                            <div class="bg-white/20 border border-white/35 backdrop-blur-md rounded-2xl p-4 text-left space-y-2">
+                                <h4 class="text-[10px] font-black text-primary uppercase tracking-wider flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-xs">sports_esports</span>
+                                    Cara Bermain
+                                </h4>
+                                <ul class="text-[8.5px] text-on-surface-variant font-semibold list-disc list-inside space-y-1 leading-relaxed">
+                                    <li><strong>Putar Kamera</strong>: Klik & seret area kosong.</li>
+                                    <li><strong>Putar Sisi</strong>: Klik & seret pada kubus.</li>
+                                    <li><strong>Pilih Kategori</strong>: Tentukan topik kuis (Web Dev, Sains, Kustom).</li>
+                                    <li><strong>Auto-Assemble</strong>: Jawab kuis untuk menyusun otomatis.</li>
+                                    <li><strong>Progres Level</strong>: Dapatkan XP untuk membuka lencana!</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="flex justify-center mt-4">
+                            <button onclick="enterGame()" class="rainbow-glow-btn w-full py-3.5 px-2 font-bold rounded-xl transition-all active:scale-[0.96] cursor-pointer text-[10px] tracking-widest uppercase flex items-center justify-center gap-1.5 overflow-hidden relative">
+                                <span class="relative z-10 rainbow-text">solve problem</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let isMerged = false;
+
+        function performMerge() {
+            const initialBtn = document.getElementById('initial-merge-btn');
+            const container = document.querySelector('.landing-grid-container');
+            const grid = document.querySelector('.landing-grid');
+
+            if (initialBtn) initialBtn.classList.add('hidden');
+            if (container) {
+                container.classList.remove('opacity-0', 'pointer-events-none');
+            }
+            if (grid) {
+                // Remove the 'offscreen' class to start the transition
+                document.querySelectorAll('.grid-slice').forEach(slice => {
+                    slice.classList.remove('offscreen');
+                });
+                grid.classList.add('merged');
+                if (container) container.classList.add('container-merged');
+                isMerged = true;
+            }
+        }
+
+        function enterGame() {
+            const landingGrid = document.querySelector('.landing-grid');
+            const landing = document.getElementById('landing-page');
+            
+            if (isMerged) {
+                // Scatter and Enter the Game (Option 3)
+                if (landingGrid) {
+                    landingGrid.classList.remove('merged');
+                    landingGrid.classList.add('scattered');
+                }
+                
+                setTimeout(() => {
+                    if (landing) {
+                        landing.style.opacity = '0';
+                        landing.style.pointerEvents = 'none';
+                        setTimeout(() => {
+                            landing.classList.add('hidden');
+                        }, 700);
+                    }
+                    document.body.classList.add('game-started');
+                    document.documentElement.classList.add('game-started');
+                }, 800);
+            }
+        }
+    </script>
+
+    <!-- Background Particle Layer -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" id="particle-container"></div>
+    
+    <!-- Background Atmospheric Glow Elements -->
+    <div class="fixed inset-0 pointer-events-none z-0">
+        <div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary-fixed-dim/20 rounded-full blur-[120px]"></div>
+        <div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-surface-container-highest/30 rounded-full blur-[150px]"></div>
+    </div>
+
+    <!-- Sidebar Overlay (mobile tap-to-close) -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Top Header -->
+    <header class="fixed top-0 left-0 right-0 z-50 flex justify-between items-center px-4 md:px-6 py-3 md:top-4 md:max-w-[1280px] md:mx-auto bg-white/40 backdrop-blur-xl border-b border-white/60 md:border md:rounded-xl shadow-[0_20px_40px_rgba(0,145,255,0.1)] glass-card entrance-card anim-slide-left" style="animation-delay: 0.1s;">
+        <div class="flex items-center gap-3 md:gap-8">
+            <!-- Mobile: Stats toggle button -->
+            <button id="sidebar-toggle-btn" class="md:hidden flex items-center justify-center w-9 h-9 rounded-xl bg-white/30 border border-white/50 text-primary relative" aria-label="Toggle Stats">
+                <span class="material-symbols-outlined text-lg" data-icon="menu">menu</span>
+                <span class="notification-dot" id="sidebar-toggle-dot"></span>
+            </button>
+            <span class="font-bold text-xl md:text-2xl tracking-tighter text-on-surface"><span class="text-primary">Luminacube</span></span>
+            <!-- Desktop nav -->
+            <nav class="hidden md:flex gap-4 items-center">
+                <button id="scramble-btn" class="text-on-surface-variant font-semibold hover:bg-white/20 hover:shadow-[0_0_15px_rgba(255,255,255,0.8)] transition-all px-3 py-1 rounded-lg cursor-pointer relative">
+                    Scramble
+                    <span class="notification-dot" id="scramble-dot" style="top: -2px; right: -2px; width: 6px; height: 6px;"></span>
+                </button>
+                <button id="reset-btn" class="text-on-surface-variant font-semibold hover:bg-white/20 hover:shadow-[0_0_15px_rgba(255,255,255,0.8)] transition-all px-3 py-1 rounded-lg cursor-pointer relative">
+                    Reset
+                    <span class="notification-dot" id="reset-dot" style="top: -2px; right: -2px; width: 6px; height: 6px;"></span>
+                </button>
+                <button id="sound-btn" class="text-on-surface-variant font-semibold hover:bg-white/20 hover:shadow-[0_0_15px_rgba(255,255,255,0.8)] transition-all px-3 py-1 rounded-lg cursor-pointer flex items-center gap-1 active relative">
+                    <span class="material-symbols-outlined text-sm sound-on-icon" data-icon="volume_up">volume_up</span>
+                    <span class="material-symbols-outlined text-sm sound-off-icon hidden" data-icon="volume_off">volume_off</span>
+                    <span>Sound</span>
+                    <span class="notification-dot" id="sound-dot"></span>
+                </button>
+                <button id="camera-lock-btn" class="text-on-surface-variant font-semibold hover:bg-white/20 hover:shadow-[0_0_15px_rgba(255,255,255,0.8)] transition-all px-3 py-1 rounded-lg cursor-pointer flex items-center gap-1 relative">
+                    <span class="material-symbols-outlined text-sm lock-on-icon hidden" data-icon="lock">lock</span>
+                    <span class="material-symbols-outlined text-sm lock-off-icon" data-icon="lock_open">lock_open</span>
+                    <span>Kunci Kamera</span>
+                    <span class="notification-dot" id="lock-dot"></span>
+                </button>
+            </nav>
+        </div>
+        <!-- Scramble Notation HUD (desktop) -->
+        <div class="flex-1 max-w-xl mx-8 hidden lg:block">
+            <div class="bg-white/30 px-6 py-2 rounded-lg border border-white/40 text-center">
+                <span class="font-mono text-primary font-bold tracking-widest text-base" id="scramble-text">Click scramble to generate...</span>
+            </div>
+        </div>
+        <div class="flex items-center gap-2 md:gap-4">
+            <!-- Mobile: Sound toggle icon -->
+            <button id="sound-btn-mobile" class="md:hidden flex items-center justify-center w-9 h-9 rounded-xl bg-white/30 border border-white/50 text-primary relative">
+                <span class="material-symbols-outlined text-base sound-on-icon" data-icon="volume_up">volume_up</span>
+                <span class="material-symbols-outlined text-base sound-off-icon hidden" data-icon="volume_off">volume_off</span>
+                <span class="notification-dot" id="sound-mobile-dot"></span>
+            </button>
+            <!-- Badge hidden on mobile to save space -->
+            <span class="hidden md:inline-flex text-xs font-bold text-primary bg-primary-fixed px-3 py-1 rounded-full whitespace-nowrap">Luminacube</span>
+        </div>
+    </header>
+
+    <!-- Sidebar Info Panel -->
+    <aside id="sidebar-panel" class="fixed left-4 top-24 bottom-4 z-40 flex flex-col bg-white/40 backdrop-blur-xl border border-white/60 rounded-xl w-72 shadow-[0_20px_40px_rgba(0,145,255,0.1)] glass-card overflow-hidden entrance-card anim-slide-left" style="animation-delay: 0.9s;">
+
+        <!-- Mobile-only top bar: sits BELOW the fixed header so the X button is always tappable -->
+        <div class="md:hidden flex items-center justify-between px-5 py-3 border-b border-white/20 flex-shrink-0">
+            <span class="text-xs font-bold tracking-widest text-on-surface-variant uppercase">Statistik</span>
+            <button id="sidebar-close-btn" class="w-9 h-9 flex items-center justify-center rounded-full bg-white/40 border border-white/60 text-on-surface-variant active:scale-90 transition-transform" aria-label="Tutup">
+                <span class="material-symbols-outlined text-base" data-icon="close">close</span>
+            </button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto flex flex-col p-5 md:p-6 scrollbar-hide">
+        <!-- Profile Card (Glassmorphism) -->
+        <div id="profile-card" class="flex items-center gap-3 mb-6 bg-white/40 backdrop-blur-xl border border-white/60 p-3 rounded-2xl shadow-[0_10px_30px_rgba(0,145,255,0.05)] profile-theme-default">
+            <div class="relative w-12 h-12 rounded-full overflow-hidden border-2 border-white/80 flex-shrink-0 group cursor-pointer shadow-md" onclick="document.getElementById('profile-pic-input').click()">
+                <img id="profile-pic" alt="User Avatar" class="w-full h-full object-cover" src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23005da7' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' style='background:rgba(255,255,255,0.6)'%3E%3Ccircle cx='12' cy='8' r='4' fill='rgba(0,93,167,0.15)'/%3E%3Cpath d='M18 21a6 6 0 0 0-12 0' fill='rgba(0,93,167,0.15)'/%3E%3Ccircle cx='18' cy='18' r='4' fill='%23005da7' stroke='%23ffffff' stroke-width='1.5'/%3E%3Cline x1='18' y1='16' x2='18' y2='20' stroke='%23ffffff' stroke-width='1.5'/%3E%3Cline x1='16' y1='18' x2='20' y2='18' stroke='%23ffffff' stroke-width='1.5'/%3E%3C/svg%3E"/>
+                <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                    <span class="material-symbols-outlined text-white text-xs">upload</span>
+                </div>
+            </div>
+            <input type="file" id="profile-pic-input" accept="image/*" class="hidden">
+            <div class="flex-1 min-w-0">
+                <input type="text" id="profile-name-input" class="w-full bg-white/40 border border-white/50 rounded-lg px-2 py-1 text-xs font-bold text-on-surface focus:outline-none focus:ring-1 focus:ring-primary/50 transition-all placeholder-on-surface-variant/40" placeholder="Ketik namamu..." value="Lumina Explorer">
+                <div class="flex items-center gap-2 mt-1.5 flex-wrap">
+                    <span id="player-rank" class="text-[11px] text-on-surface-variant/60 font-bold tracking-widest uppercase">LEVEL: FIGURAN</span>
+                    <div class="flex items-center gap-1 ml-auto" id="profile-theme-arrows">
+                        <button id="prev-theme" class="w-4 h-4 flex items-center justify-center rounded bg-white/40 border border-white/60 text-on-surface-variant hover:bg-white/60 transition-all cursor-pointer" title="Previous Theme">
+                            <span class="material-symbols-outlined text-[10px]">chevron_left</span>
+                        </button>
+                        <button id="next-theme" class="w-4 h-4 flex items-center justify-center rounded bg-white/40 border border-white/60 text-on-surface-variant hover:bg-white/60 transition-all cursor-pointer relative" title="Next Theme">
+                            <span class="material-symbols-outlined text-[10px]">chevron_right</span>
+                            <span class="notification-dot" id="theme-dot" style="top: -3px; right: -3px; width: 6px; height: 6px;"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Progresi Level & XP (Glassmorphism) -->
+        <div class="mb-5 bg-white/30 border border-white/50 p-3 rounded-2xl shadow-sm text-xs font-semibold">
+            <div class="flex justify-between items-center mb-1.5">
+                <span class="text-[10px] font-bold text-primary tracking-widest uppercase" id="level-label">LEVEL 1</span>
+                <span class="text-[10px] text-on-surface-variant font-bold" id="xp-label">0 / 500 XP</span>
+            </div>
+            <div class="w-full bg-white/40 h-2 rounded-full overflow-hidden border border-white/40 shadow-inner">
+                <div id="xp-bar" class="bg-primary h-full transition-all duration-500" style="width: 0%;"></div>
+            </div>
+        </div>
+
+        <!-- Lencana Pencapaian (Badges) -->
+        <div class="mb-5 bg-white/20 border border-white/40 p-3 rounded-2xl">
+            <span class="text-[9px] text-on-surface-variant/60 font-black tracking-widest uppercase block mb-2 relative inline-block">Lencana Pencapaian<span class="notification-dot" id="badges-dot" style="top: -2px; right: -12px;"></span></span>
+            <div class="grid grid-cols-5 gap-2" id="badges-container">
+                <div class="badge-item locked relative group flex justify-center items-center p-1.5 bg-white/30 rounded-lg border border-white/50 transition-all hover:bg-white/50 text-primary" data-badge="first_solve" data-icon="emoji_events" title="Lencana Perdana: Selesaikan 1 kuis pertama.">
+                    <span class="material-symbols-outlined text-base">lock</span>
+                </div>
+                <div class="badge-item locked relative group flex justify-center items-center p-1.5 bg-white/30 rounded-lg border border-white/50 transition-all hover:bg-white/50 text-primary" data-badge="perfect_solve" data-icon="verified" title="Sempurna!: Menjawab 100% kuis dengan benar.">
+                    <span class="material-symbols-outlined text-base">lock</span>
+                </div>
+                <div class="badge-item locked relative group flex justify-center items-center p-1.5 bg-white/30 rounded-lg border border-white/50 transition-all hover:bg-white/50 text-primary" data-badge="pakar_teori" data-icon="school" title="Pakar Teori: Selesaikan kuis kategori EdTech.">
+                    <span class="material-symbols-outlined text-base">lock</span>
+                </div>
+                <div class="badge-item locked relative group flex justify-center items-center p-1.5 bg-white/30 rounded-lg border border-white/50 transition-all hover:bg-white/50 text-primary" data-badge="hardcore" data-icon="military_tech" title="Cuber Tangguh: Selesaikan kuis level Hard.">
+                    <span class="material-symbols-outlined text-base">lock</span>
+                </div>
+                <div class="badge-item locked relative group flex justify-center items-center p-1.5 bg-white/30 rounded-lg border border-white/50 transition-all hover:bg-white/50 text-primary" data-badge="consistent" data-icon="schedule" title="Konsisten: Selesaikan total 5 kuis.">
+                    <span class="material-symbols-outlined text-base">lock</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Kustomisasi Rubik (Glassmorphism) -->
+        <div class="mb-5 bg-white/20 border border-white/40 p-3 rounded-2xl">
+            <span class="text-[9px] text-on-surface-variant/60 font-black tracking-widest uppercase block mb-2 relative inline-block">Kustomisasi Sisi Rubik<span class="notification-dot" id="custom-face-dot" style="top: -2px; right: -12px;"></span></span>
+            <div class="space-y-2">
+                <div class="flex gap-1.5 flex-wrap">
+                    <button class="custom-face-btn px-2 py-1 bg-primary/20 border border-primary text-[10px] font-bold rounded-lg transition-all text-primary cursor-pointer" data-face="green">Depan (Hijau)</button>
+                    <button class="custom-face-btn px-2 py-1 bg-white/30 hover:bg-white/50 border border-white/50 text-[10px] font-bold rounded-lg transition-all text-on-surface-variant cursor-pointer" data-face="blue">Belakang (Biru)</button>
+                    <button class="custom-face-btn px-2 py-1 bg-white/30 hover:bg-white/50 border border-white/50 text-[10px] font-bold rounded-lg transition-all text-on-surface-variant cursor-pointer" data-face="white">Atas (Putih)</button>
+                    <button class="custom-face-btn px-2 py-1 bg-white/30 hover:bg-white/50 border border-white/50 text-[10px] font-bold rounded-lg transition-all text-on-surface-variant cursor-pointer" data-face="yellow">Bawah (Kuning)</button>
+                    <button class="custom-face-btn px-2 py-1 bg-white/30 hover:bg-white/50 border border-white/50 text-[10px] font-bold rounded-lg transition-all text-on-surface-variant cursor-pointer" data-face="orange">Kiri (Jingga)</button>
+                    <button class="custom-face-btn px-2 py-1 bg-white/30 hover:bg-white/50 border border-white/50 text-[10px] font-bold rounded-lg transition-all text-on-surface-variant cursor-pointer" data-face="red">Kanan (Merah)</button>
+                </div>
+                
+                <div class="flex items-center gap-3 mt-2 p-2 bg-white/30 border border-white/40 rounded-xl">
+                    <div class="relative w-12 h-12 rounded-lg overflow-hidden border border-white/60 bg-white/20 flex-shrink-0 flex items-center justify-center cursor-pointer group shadow-inner" onclick="document.getElementById('custom-face-input').click()">
+                        <img id="custom-face-preview" alt="Face Preview" class="w-full h-full object-cover hidden">
+                        <span id="custom-face-icon" class="material-symbols-outlined text-primary text-xl">image</span>
+                        <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <span class="material-symbols-outlined text-white text-xs">upload</span>
+                        </div>
+                    </div>
+                    <input type="file" id="custom-face-input" accept="image/*" class="hidden">
+                    <div class="flex-1 flex flex-col gap-1">
+                        <button onclick="document.getElementById('custom-face-input').click()" class="w-full text-[10px] bg-primary/10 border border-primary/20 rounded-lg py-1 font-bold hover:bg-primary/25 transition-all text-primary flex items-center justify-center gap-1 cursor-pointer">
+                            <span class="material-symbols-outlined text-xs">upload</span>
+                            Pilih Foto
+                        </button>
+                        <button id="custom-face-remove-btn" class="w-full text-[9px] bg-error/10 border border-error/20 rounded-lg py-1 font-bold hover:bg-error/20 transition-all text-error flex items-center justify-center gap-1 cursor-pointer opacity-50 pointer-events-none">
+                            <span class="material-symbols-outlined text-[10px]">delete</span>
+                            Hapus Foto
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Stats list -->
+        <div class="space-y-2 mb-6">
+            <div class="p-3 bg-primary-container/30 rounded-lg flex items-center justify-between border border-primary/10">
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-primary text-sm" data-icon="trophy">trophy</span>
+                    <span class="text-xs font-bold text-primary">Best Solve</span>
+                </div>
+                <span class="font-bold text-sm text-primary" id="stat-best">--:--</span>
+            </div>
+            <div class="p-3 hover:bg-white/20 rounded-lg flex items-center justify-between transition-all group">
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-on-surface-variant text-sm group-hover:text-primary" data-icon="timer">timer</span>
+                    <span class="text-xs font-bold text-on-surface-variant group-hover:text-primary">Ao5</span>
+                </div>
+                <span class="font-bold text-sm text-on-surface-variant group-hover:text-primary" id="stat-ao5">--:--</span>
+            </div>
+            <div class="p-3 hover:bg-white/20 rounded-lg flex items-center justify-between transition-all group">
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-on-surface-variant text-sm group-hover:text-primary" data-icon="equalizer">equalizer</span>
+                    <span class="text-xs font-bold text-on-surface-variant group-hover:text-primary">Ao12</span>
+                </div>
+                <span class="font-bold text-sm text-on-surface-variant group-hover:text-primary" id="stat-ao12">--:--</span>
+            </div>
+            <div class="p-3 hover:bg-white/20 rounded-lg flex items-center justify-between transition-all group">
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-on-surface-variant text-sm group-hover:text-primary" data-icon="history">history</span>
+                    <span class="text-xs font-bold text-on-surface-variant group-hover:text-primary">Total Solves</span>
+                </div>
+                <span class="font-bold text-sm text-on-surface-variant group-hover:text-primary" id="stat-total">0</span>
+            </div>
+        </div>
+        
+        <!-- Solve History list -->
+        <div class="flex-1 overflow-y-auto space-y-2 pr-1 scrollbar-hide">
+            <p class="text-[10px] uppercase tracking-widest text-on-surface-variant/50 font-bold mb-2">Solve History</p>
+            <ul id="history-list" class="space-y-2">
+                <li class="history-empty text-center text-xs text-on-surface-variant py-4">No solves recorded yet</li>
+            </ul>
+        </div>
+        <div class="mt-4 pt-4 border-t border-white/20">
+            <button id="clear-history-btn" class="w-full flex items-center justify-center gap-2 p-2.5 text-xs text-on-surface-variant hover:text-error transition-all font-bold cursor-pointer">
+                <span class="material-symbols-outlined text-sm" data-icon="delete">delete</span>
+                Clear History
+            </button>
+        </div>
+        </div><!-- end scrollable inner -->
+    </aside>
+
+    <!-- Main 3D Canvas + Interface Area -->
+    <!-- Desktop: ml-80 (sidebar width). Mobile: no margin, full width, stacked -->
+    <main class="md:ml-80 md:mr-4 pt-14 md:pt-24 pb-20 md:pb-4 md:h-full flex flex-col md:flex-row gap-3 md:gap-4 px-3 md:px-0">
+        <!-- Left Side: Timer above Rubik's Cube -->
+        <div class="flex-1 flex flex-col gap-3 md:gap-4 md:h-full">
+            <!-- Timer Card -->
+            <div id="timer-section" class="bg-white/40 backdrop-blur-xl border border-white/60 rounded-2xl p-3 md:p-4 shadow-[0_10px_30px_rgba(0,145,255,0.05)] glass-card cursor-pointer mt-2 md:mt-0 entrance-card anim-slide-left" style="animation-delay: 1.7s;">
+                <!-- Mobile: stacked layout. Desktop: side by side -->
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-1 md:gap-0">
+                    <div>
+                        <p class="text-[9px] md:text-[10px] text-on-surface-variant font-bold tracking-widest uppercase">SOLVE TIME</p>
+                        <p class="text-[9px] md:text-[11px] font-semibold text-primary/60 tracking-wide mt-0.5 leading-tight" id="timer-instruction">TEKAN [SPACE] ATAU TAHAN LAYAR</p>
+                    </div>
+                    <h1 class="font-headline-xl text-5xl md:text-5xl font-black tracking-tighter text-primary timer-glow-pulse leading-none relative inline-block" id="timer-display">
+                        0
+                        <span class="notification-dot" id="solve-time-dot" style="top: 0px; right: -10px; width: 6px; height: 6px;"></span>
+                    </h1>
+                </div>
+            </div>
+            
+            <!-- Cube Container -->
+            <div class="rounded-3xl bg-white/20 backdrop-blur-md border border-white/40 relative overflow-hidden shadow-[0_20px_50px_rgba(0,145,255,0.05)] glass-card entrance-card anim-slide-left"
+                 style="height: min(70vw, 340px); min-height: 240px; animation-delay: 2.5s;">
+                <!-- Mobile: fixed square-ish height; Desktop: flex-1 via inline override -->
+                <div id="canvas-container" class="absolute inset-0 z-10 w-full h-full"></div>
+            </div>
+        </div>
+
+        <!-- Trivia Quiz Panel -->
+        <!-- Mobile: full width below cube. Desktop: fixed width sidebar on right -->
+        <div id="trivia-panel" class="w-full md:w-96 flex flex-col bg-white/40 backdrop-blur-xl border border-white/60 p-4 md:p-6 rounded-3xl shadow-[0_20px_50px_rgba(0,145,255,0.1)] glass-card justify-between transition-all duration-300 entrance-card anim-slide-left relative" style="animation-delay: 3.3s;">
+            <span class="notification-dot" id="trivia-panel-dot" style="top: 8px; right: 8px;"></span>
+            <div>
+                <div class="flex items-center justify-between mb-3 md:mb-4 pb-3 md:pb-4 border-b border-white/20">
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-primary text-base" data-icon="quiz">quiz</span>
+                        <h3 class="text-sm font-bold text-on-surface">Trivia Challenge</h3>
+                    </div>
+                    <span id="trivia-progress" class="text-[10px] font-bold bg-primary/10 text-primary px-2.5 py-1 rounded-full">Persiapan</span>
+                </div>
+                
+                <div id="trivia-setup" class="mb-4">
+                    <label class="block text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-1">Kategori Belajar</label>
+                    <!-- Custom Category Dropdown (Glassmorphism) -->
+                    <div class="relative mb-2 w-full" id="custom-category-dropdown">
+                        <button type="button" id="dropdown-trigger" class="w-full bg-white/50 border border-white/60 rounded-xl px-3 py-2 text-xs text-on-surface focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all cursor-pointer flex justify-between items-center relative">
+                            <span id="dropdown-selected-text">Pengetahuan Umum</span>
+                            <span class="material-symbols-outlined text-xs transition-transform duration-300" id="dropdown-arrow">expand_more</span>
+                            <span class="notification-dot" id="dropdown-dot" style="top: -2px; right: -2px; width: 6px; height: 6px;"></span>
+                        </button>
+                        
+                        <!-- Dropdown Menu List -->
+                        <div id="dropdown-menu-list" class="absolute left-0 right-0 mt-1 bg-[#005da7]/95 backdrop-blur-xl border border-white/30 rounded-xl shadow-lg hidden z-[99] max-h-48 overflow-y-auto scrollbar-hide py-1 animate-popUp">
+                            <div class="dropdown-item px-3 py-2 text-xs text-white hover:bg-white/20 transition-colors cursor-pointer font-medium" data-value="Pengetahuan Umum">Pengetahuan Umum</div>
+                            <div class="dropdown-item px-3 py-2 text-xs text-white hover:bg-white/20 transition-colors cursor-pointer font-medium" data-value="Web Development (HTML/CSS/JS)">Web Development (HTML/CSS/JS)</div>
+                            <div class="dropdown-item px-3 py-2 text-xs text-white hover:bg-white/20 transition-colors cursor-pointer font-medium" data-value="Sains & Teknologi">Sains & Teknologi</div>
+                            <div class="dropdown-item px-3 py-2 text-xs text-white hover:bg-white/20 transition-colors cursor-pointer font-medium" data-value="Matematika">Matematika</div>
+                            <div class="dropdown-item px-3 py-2 text-xs text-white hover:bg-white/20 transition-colors cursor-pointer font-medium" data-value="Kosakata Bahasa Inggris">Kosakata Bahasa Inggris</div>
+                            <div class="dropdown-item px-3 py-2 text-xs text-white hover:bg-white/20 transition-colors cursor-pointer font-medium" data-value="custom">Topik Kustom (Tulis Sendiri)</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Hidden original select to maintain compatibility with app.js -->
+                    <select id="trivia-category-select" class="hidden">
+                        <option value="Pengetahuan Umum">Pengetahuan Umum</option>
+                        <option value="Web Development (HTML/CSS/JS)">Web Development (HTML/CSS/JS)</option>
+                        <option value="Sains & Teknologi">Sains & Teknologi</option>
+                        <option value="Matematika">Matematika</option>
+                        <option value="Kosakata Bahasa Inggris">Kosakata Bahasa Inggris</option>
+                        <option value="custom">Topik Kustom (Tulis Sendiri)</option>
+                    </select>
+                    
+                    <div id="trivia-custom-topic-wrapper" class="hidden mb-2">
+                        <label class="block text-[9px] font-bold text-on-surface-variant/75 uppercase tracking-widest mb-1">Topik Kustom</label>
+                        <input type="text" id="trivia-topic-input" placeholder="Misal: Anime, Sejarah Indonesia, dll." class="w-full bg-white/50 border border-white/60 rounded-xl px-3 py-2 text-xs text-on-surface placeholder-on-surface-variant/50 focus:outline-none focus:ring-2 focus:ring-primary/50 transition-all">
+                    </div>
+
+                    <label class="block text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mb-1">Tingkat Kesulitan</label>
+                    <div class="grid grid-cols-3 gap-1.5 mb-3">
+                        <button type="button" id="diff-easy" class="diff-btn py-1.5 px-2 bg-primary/20 border border-primary text-primary rounded-xl text-xs font-bold transition-all cursor-pointer text-center" data-level="easy">Easy (10)</button>
+                        <button type="button" id="diff-medium" class="diff-btn py-1.5 px-2 bg-white/20 border border-white/40 text-on-surface-variant rounded-xl text-xs font-bold transition-all cursor-pointer text-center relative" data-level="medium">
+                            Medium (15)
+                            <span class="notification-dot" id="diff-medium-dot" style="top: -2px; right: -2px; width: 6px; height: 6px;"></span>
+                        </button>
+                        <button type="button" id="diff-hard" class="diff-btn py-1.5 px-2 bg-white/20 border border-white/40 text-on-surface-variant rounded-xl text-xs font-bold transition-all cursor-pointer text-center relative" data-level="hard">
+                            Hard (20)
+                            <span class="notification-dot" id="diff-hard-dot" style="top: -2px; right: -2px; width: 6px; height: 6px;"></span>
+                        </button>
+                    </div>
+
+                    <button id="trivia-start-btn-inline" class="mt-3 w-full bg-primary text-on-primary font-bold text-xs py-2.5 px-4 rounded-xl shadow-lg hover:shadow-primary/20 transition-all active:scale-[0.98] cursor-pointer flex items-center justify-center gap-1.5 border-0 relative">
+                        <span class="material-symbols-outlined text-sm" data-icon="play_arrow">play_arrow</span>
+                        Mulai Tantangan
+                        <span class="notification-dot" id="trivia-start-dot" style="top: 4px; right: 4px;"></span>
+                    </button>
+                    <button id="autoplay-trivia-btn" class="mt-2 w-full bg-secondary text-on-secondary font-bold text-xs py-2.5 px-4 rounded-xl shadow-lg hover:shadow-secondary/20 transition-all active:scale-[0.98] cursor-pointer flex items-center justify-center gap-1.5 border-0 relative">
+                        <span class="material-symbols-outlined text-sm" data-icon="smart_toy">smart_toy</span>
+                        Tonton AI Bermain (Auto-Play)
+                        <span class="notification-dot" id="autoplay-dot" style="top: 4px; right: 4px;"></span>
+                    </button>
+                    <p class="text-[10px] text-on-surface-variant mt-3 leading-relaxed">
+                        <strong class="text-error">Aturan:</strong> Jawab semua soal. <br>✅ Benar = Rubik disusun 1 langkah. <br>❌ Salah = Dilewati! Rubik akan cacat di akhir.
+                    </p>
+                </div>
+
+                <div id="trivia-question-container" class="hidden">
+                    <p id="trivia-question" class="text-xs text-on-surface font-semibold mb-3 md:mb-4 leading-relaxed break-words">
+                        Klik Scramble untuk memulai!
+                    </p>
+                    <div class="grid grid-cols-1 gap-2" id="trivia-options">
+                        <!-- Buttons dynamically generated -->
+                    </div>
+                </div>
+            </div>
+            
+            <div id="trivia-completion" class="hidden flex-1 flex flex-col items-center justify-center text-center py-4">
+                <span class="material-symbols-outlined text-primary text-5xl mb-2" id="trivia-completion-icon" data-icon="emoji_events">emoji_events</span>
+                <h4 class="font-bold text-sm text-on-surface mb-1" id="trivia-completion-title">Tantangan Selesai!</h4>
+                <p class="text-[11px] text-on-surface-variant mb-4" id="trivia-completion-desc">Kamu berhasil menyelesaikan kuis!</p>
+                <button id="trivia-restart-btn" class="bg-primary text-on-primary px-6 py-2.5 rounded-lg font-bold shadow-lg hover:shadow-primary/20 transition-all active:scale-95 text-xs cursor-pointer">
+                    MAIN LAGI
+                </button>
+            </div>
+            
+            <!-- Keyboard Shortcuts Legend inside Trivia Panel (Desktop only) -->
+            <div class="hidden md:flex bg-white/20 backdrop-blur-lg border border-white/40 rounded-full px-4 py-2 flex items-center justify-between shadow-sm glass-card mt-4">
+                <button id="footer-space-btn" class="flex items-center gap-1 hover:opacity-75 transition-opacity focus:outline-none cursor-pointer bg-transparent border-0 p-0 text-inherit">
+                    <span class="text-[9px] font-black bg-on-surface text-surface px-1.5 py-0.5 rounded">Space</span>
+                    <span class="text-[9px] font-bold text-on-surface-variant uppercase ml-1">Mulai/Stop</span>
+                </button>
+                <button id="footer-r-btn" class="flex items-center gap-1 hover:opacity-75 transition-opacity focus:outline-none cursor-pointer bg-transparent border-0 p-0 text-inherit">
+                    <span class="text-[9px] font-black bg-on-surface text-surface px-1.5 py-0.5 rounded">R</span>
+                    <span class="text-[9px] font-bold text-on-surface-variant uppercase ml-1">Reset</span>
+                </button>
+                <button id="footer-s-btn" class="flex items-center gap-1 hover:opacity-75 transition-opacity focus:outline-none cursor-pointer bg-transparent border-0 p-0 text-inherit">
+                    <span class="text-[9px] font-black bg-on-surface text-surface px-1.5 py-0.5 rounded">S</span>
+                    <span class="text-[9px] font-bold text-on-surface-variant uppercase ml-1">Acak</span>
+                </button>
+            </div>
+            <div class="hidden md:block text-[8px] font-black text-primary/30 uppercase tracking-widest mt-1.5 text-right">Luminacube v1.2</div>
+        </div>
+    </main>
+
+    <!-- Mobile Bottom Action Bar -->
+    <div class="mobile-action-bar">
+        <button id="scramble-btn-mobile" class="mobile-action-btn primary relative">
+            <span class="material-symbols-outlined text-base" data-icon="shuffle">shuffle</span>
+            Acak
+            <span class="notification-dot" id="scramble-mobile-dot" style="top: 4px; right: 4px;"></span>
+        </button>
+        <button id="reset-btn-mobile" class="mobile-action-btn secondary relative">
+            <span class="material-symbols-outlined text-base" data-icon="restart_alt">restart_alt</span>
+            Reset
+            <span class="notification-dot" id="reset-mobile-dot" style="top: 4px; right: 4px;"></span>
+        </button>
+        <button id="timer-btn-mobile" class="mobile-action-btn secondary">
+            <span class="material-symbols-outlined text-base" data-icon="timer">timer</span>
+            Timer
+        </button>
+        <button id="camera-lock-btn-mobile" class="mobile-action-btn secondary relative">
+            <span class="material-symbols-outlined text-base lock-on-icon hidden" data-icon="lock">lock</span>
+            <span class="material-symbols-outlined text-base lock-off-icon" data-icon="lock_open">lock_open</span>
+            Kunci
+            <span class="notification-dot" id="lock-mobile-dot" style="top: 4px; right: 4px;"></span>
+        </button>
+    </div>
+
+    <!-- Solved Celebration Modal -->
+    <div class="modal-backdrop hidden" id="solve-modal">
+        <div class="modal-content glass-card animated-pop bg-slate-950/70 backdrop-blur-2xl border border-cyan-500/30 rounded-3xl shadow-[0_40px_80px_rgba(0,240,255,0.2)]">
+            <div class="text-4xl">🎉</div>
+            <h2>Penyelesaian Luar Biasa!</h2>
+            <div class="solve-time-result text-primary" id="modal-time">12.34s</div>
+            <p class="solve-congrats font-medium text-xs text-on-surface-variant" id="modal-feedback">Pekerjaan luar biasa!</p>
+            <button class="bg-primary text-on-primary px-6 py-2.5 rounded-lg font-bold shadow-lg hover:shadow-primary/20 transition-all active:scale-95 text-xs cursor-pointer" id="close-modal-btn">Keren</button>
+        </div>
+    </div>
+
+    <!-- Script loading -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="app.js?v=24"></script>
+
+    <!-- Mobile UI wiring (sidebar toggle + mobile action bar) -->
+    <script>
+    (function() {
+        // Apply correct body overflow based on screen size
+        function applyBodyOverflow() {
+            const body = document.getElementById('app-body');
+            if (!body) return;
+            if (window.innerWidth < 768) {
+                body.style.overflow = 'auto';
+                body.style.height = 'auto';
+            } else {
+                body.style.overflow = 'hidden';
+                body.style.height = '100vh';
+            }
+        }
+        applyBodyOverflow();
+        window.addEventListener('resize', applyBodyOverflow);
+        // Sidebar toggle
+        const sidebarToggleBtn = document.getElementById('sidebar-toggle-btn');
+        const sidebarCloseBtn  = document.getElementById('sidebar-close-btn');
+        const sidebarPanel     = document.getElementById('sidebar-panel');
+        const sidebarOverlay   = document.getElementById('sidebar-overlay');
+
+        function openSidebar() {
+            sidebarPanel.classList.add('open');
+            sidebarOverlay.classList.add('active');
+            document.body.classList.add('sidebar-open');
+            document.documentElement.classList.add('sidebar-open');
+        }
+        function closeSidebar() {
+            sidebarPanel.classList.remove('open');
+            sidebarOverlay.classList.remove('active');
+            document.body.classList.remove('sidebar-open');
+            document.documentElement.classList.remove('sidebar-open');
+            // Restore mobile scroll
+            if (window.innerWidth < 768) {
+                document.body.style.overflow = 'auto';
+                document.body.style.height = 'auto';
+            } else {
+                document.body.style.overflow = 'hidden';
+                document.body.style.height = '100vh';
+            }
+        }
+
+        if (sidebarToggleBtn) sidebarToggleBtn.addEventListener('click', openSidebar);
+        if (sidebarCloseBtn)  sidebarCloseBtn.addEventListener('click', closeSidebar);
+        if (sidebarOverlay)   sidebarOverlay.addEventListener('click', closeSidebar);
+
+        // Mobile Sound button mirrors desktop
+        const soundBtnMobile  = document.getElementById('sound-btn-mobile');
+        const soundBtnDesktop = document.getElementById('sound-btn');
+        if (soundBtnMobile && soundBtnDesktop) {
+            soundBtnMobile.addEventListener('click', () => soundBtnDesktop.click());
+            // Mirror active class
+            const obs = new MutationObserver(() => {
+                if (soundBtnDesktop.classList.contains('active')) {
+                    soundBtnMobile.querySelector('.sound-on-icon').classList.remove('hidden');
+                    soundBtnMobile.querySelector('.sound-off-icon').classList.add('hidden');
+                } else {
+                    soundBtnMobile.querySelector('.sound-on-icon').classList.add('hidden');
+                    soundBtnMobile.querySelector('.sound-off-icon').classList.remove('hidden');
+                }
+            });
+            obs.observe(soundBtnDesktop, { attributes: true, attributeFilter: ['class'] });
+        }
+
+        // Mobile action bar buttons proxy to desktop buttons
+        const scrambleBtnMobile = document.getElementById('scramble-btn-mobile');
+        const resetBtnMobile    = document.getElementById('reset-btn-mobile');
+        const timerBtnMobile    = document.getElementById('timer-btn-mobile');
+        const lockBtnMobile     = document.getElementById('camera-lock-btn-mobile');
+        const scrambleBtn = document.getElementById('scramble-btn');
+        const resetBtn    = document.getElementById('reset-btn');
+        const timerSection = document.getElementById('timer-section');
+        const lockBtnDesktop = document.getElementById('camera-lock-btn');
+
+        if (scrambleBtnMobile) scrambleBtnMobile.addEventListener('click', () => scrambleBtn && scrambleBtn.click());
+        if (resetBtnMobile)    resetBtnMobile.addEventListener('click',    () => resetBtn    && resetBtn.click());
+        if (timerBtnMobile)    timerBtnMobile.addEventListener('click',    () => timerSection && timerSection.click());
+        if (lockBtnMobile && lockBtnDesktop) {
+            lockBtnMobile.addEventListener('click', () => lockBtnDesktop.click());
+            
+            const obsLock = new MutationObserver(() => {
+                const onIcons = document.querySelectorAll('.lock-on-icon');
+                const offIcons = document.querySelectorAll('.lock-off-icon');
+                
+                if (lockBtnDesktop.classList.contains('active')) {
+                    lockBtnMobile.classList.add('primary');
+                    lockBtnMobile.classList.remove('secondary');
+                    onIcons.forEach(el => el.classList.remove('hidden'));
+                    offIcons.forEach(el => el.classList.add('hidden'));
+                } else {
+                    lockBtnMobile.classList.remove('primary');
+                    lockBtnMobile.classList.add('secondary');
+                    onIcons.forEach(el => el.classList.add('hidden'));
+                    offIcons.forEach(el => el.classList.remove('hidden'));
+                }
+            });
+            obsLock.observe(lockBtnDesktop, { attributes: true, attributeFilter: ['class'] });
+        }
+
+        // Custom Category Dropdown Setup
+        const dropdownTrigger = document.getElementById('dropdown-trigger');
+        const dropdownMenu = document.getElementById('dropdown-menu-list');
+        const dropdownSelectedText = document.getElementById('dropdown-selected-text');
+        const dropdownArrow = document.getElementById('dropdown-arrow');
+        const originalSelect = document.getElementById('trivia-category-select');
+        const dropdownItems = document.querySelectorAll('.dropdown-item');
+
+        if (dropdownTrigger && dropdownMenu) {
+            dropdownTrigger.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isOpen = !dropdownMenu.classList.contains('hidden');
+                if (isOpen) {
+                    dropdownMenu.classList.add('hidden');
+                    dropdownArrow.style.transform = 'rotate(0deg)';
+                } else {
+                    dropdownMenu.classList.remove('hidden');
+                    dropdownArrow.style.transform = 'rotate(180deg)';
+                }
+            });
+
+            dropdownItems.forEach(item => {
+                item.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const val = item.getAttribute('data-value');
+                    const text = item.textContent;
+
+                    // Sync text & original select
+                    dropdownSelectedText.textContent = text;
+                    originalSelect.value = val;
+
+                    // Dispatch change event to trigger app.js behavior
+                    originalSelect.dispatchEvent(new Event('change'));
+
+                    // Close menu
+                    dropdownMenu.classList.add('hidden');
+                    dropdownArrow.style.transform = 'rotate(0deg)';
+                });
+            });
+
+            // Close on click outside
+            document.addEventListener('click', () => {
+                dropdownMenu.classList.add('hidden');
+                dropdownArrow.style.transform = 'rotate(0deg)';
+            });
+        }
+
+        // Profile Card Theme Selector Setup
+        const profileCard = document.getElementById('profile-card');
+        const themes = [
+            { id: 'default', name: 'Default' },
+            { id: 'aurora', name: 'Aurora' },
+            { id: 'sunset', name: 'Sunset' },
+            { id: 'mist', name: 'Mist' },
+            { id: 'nebula', name: 'Nebula' },
+            { id: 'velvet', name: 'Velvet' }
+        ];
+        let currentThemeIndex = 0;
+
+        function setProfileTheme(themeId) {
+            if (!profileCard) return;
+            profileCard.classList.remove(
+                'profile-theme-default',
+                'profile-theme-aurora',
+                'profile-theme-sunset',
+                'profile-theme-mist',
+                'profile-theme-nebula',
+                'profile-theme-velvet'
+            );
+            profileCard.classList.add(`profile-theme-${themeId}`);
+
+            localStorage.setItem('lumina_profile_theme', themeId);
+        }
+
+        const prevBtn = document.getElementById('prev-theme');
+        const nextBtn = document.getElementById('next-theme');
+
+        if (prevBtn) {
+            prevBtn.addEventListener('click', () => {
+                currentThemeIndex = (currentThemeIndex - 1 + themes.length) % themes.length;
+                setProfileTheme(themes[currentThemeIndex].id);
+            });
+        }
+
+        if (nextBtn) {
+            nextBtn.addEventListener('click', () => {
+                currentThemeIndex = (currentThemeIndex + 1) % themes.length;
+                setProfileTheme(themes[currentThemeIndex].id);
+            });
+        }
+
+        const savedTheme = localStorage.getItem('lumina_profile_theme') || 'default';
+        currentThemeIndex = themes.findIndex(t => t.id === savedTheme);
+        if (currentThemeIndex === -1) currentThemeIndex = 0;
+        setProfileTheme(themes[currentThemeIndex].id);
+
+        // Desktop cube container: restore flex-1 height
+        function applyDesktopCubeHeight() {
+            const cubeWrapper = document.querySelector('main > div:first-child > div:last-child');
+            if (!cubeWrapper) return;
+            if (window.innerWidth >= 768) {
+                cubeWrapper.style.height = '';
+                cubeWrapper.style.flex   = '1';
+                cubeWrapper.style.minHeight = '';
+            } else {
+                cubeWrapper.style.flex = '';
+            }
+        }
+        applyDesktopCubeHeight();
+        window.addEventListener('resize', applyDesktopCubeHeight);
+    })();
+    </script>
+</body>
+</html>
